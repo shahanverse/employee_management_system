@@ -1,0 +1,59 @@
+.employees-page h1 {
+  margin-bottom: 8px;
+}
+
+.employees-page p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 16px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.active {
+  color: #15803d;
+  background: #dcfce7;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.inactive {
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+button {
+  background: #ef4444;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+}
+
+button:hover {
+  background: #dc2626;
+}

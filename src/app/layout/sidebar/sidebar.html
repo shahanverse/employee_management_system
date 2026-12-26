@@ -1,0 +1,21 @@
+<aside class="sidebar">
+
+  <h2>{{ appName }}</h2>
+
+  <nav>
+
+    @for (item of menuItems; track item.id) {
+
+      <a
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
+        {{ item.name }}
+      </a>
+
+    }
+
+  </nav>
+
+</aside>

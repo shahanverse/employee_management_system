@@ -1,0 +1,19 @@
+<div class="dashboard">
+  <div class="heading">
+    <h1>Dashboard</h1>
+    <p>Welcome back, Shahan!</p>
+  </div>
+
+  <div class="stats">
+    <app-stat-card title="Total Salary" [value]="totalSalary()" />
+
+    <app-stat-card title="Total Employees" [value]="totalEmployees()" />
+
+    <app-stat-card title="Active Employees" [value]="activeEmployees()" />
+
+    <app-stat-card title="Inactive Employees" [value]="inactiveEmployees()" />
+
+    <app-stat-card title="Departments" [value]="totalDepartments()" />
+    <button class="add-btn" (click)="addEmployee()">+ Add Employee</button>
+  </div>
+</div>
