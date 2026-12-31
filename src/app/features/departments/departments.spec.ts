@@ -1,22 +1,38 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
 import { Departments } from './departments';
+import { DepartmentService } from './services/department';
 
-describe('Departments', () => {
-  let component: Departments;
-  let fixture: ComponentFixture<Departments>;
+it('shows the employee count', () => {
+  const row = {
+    id: 1,
+    name: 'Development',
+    description: null,
+    _count: {
+      employees: 1,
+    },
+  };
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [Departments],
-    }).compileComponents();
+  TestBed.configureTestingModule({
+    imports: [Departments],
 
-    fixture = TestBed.createComponent(Departments);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
+    providers: [
+      {
+        provide: DepartmentService,
+        useValue: {
+          getAll: () => of([row]),
+        },
+      },
+    ],
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+  const fixture = TestBed.createComponent(Departments);
+
+  fixture.detectChanges();
+
+  expect(
+    fixture.nativeElement.querySelector('td:last-child')
+      .textContent,
+  ).toBe('1');
 });

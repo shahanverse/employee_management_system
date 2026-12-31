@@ -1,71 +1,98 @@
 <div class="employees-page">
+  @if (loading()) {
+    <p>Loading employees…</p>
+  } @else if (error()) {
+    <p role="alert">{{ error() }}</p>
+    <button (click)="load()">Reload</button>
+  } @else {
+    <div class="employee-header">
+      <div>
+        <h1>Employees</h1>
+        <p>Total Employees: {{ employees().length }}</p>
+      </div>
 
-  <h1>Employees</h1>
+      <a routerLink="/employees/add" class="add-btn"> + Add Employee </a>
+    </div>
 
-  <p>Total Employees: {{ employees().length }}</p>
+    <div class="search-container">
+      <input
+        type="search"
+        placeholder="Search name, email or department..."
+        aria-label="Search employees"
+        [value]="searchTerm()"
+        (input)="onSearch($event)"
+        class="search-input"
+      />
 
-  <div class="table-container">
+      <p>
+        Showing {{ filteredEmployees().length }} of {{ employees().length }}
+        employees
+      </p>
+    </div>
 
-    <table>
-
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Department</th>
-          <th>Salary</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-
-      <tbody>
-
-        @for (employee of employees(); track employee.id) {
-
+    <div class="table-container">
+      <table>
+        <thead>
           <tr>
-
-            <td>{{ employee.id }}</td>
-
-            <td>{{ employee.name }}</td>
-
-            <td>{{ employee.email }}</td>
-
-            <td>{{ employee.department }}</td>
-
-            <td>
-              {{ employee.salary | currency:'INR':'symbol':'1.0-0' }}
-            </td>
-
-            <td>
-              @if (employee.isActive) {
-                <span class="active">Active</span>
-              } @else {
-                <span class="inactive">Inactive</span>
-              }
-            </td>
-
-            <td>
-              <button (click)="deleteEmployee(employee.id)">
-                Delete
-              </button>
-            </td>
-
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>Status</th>
+            <th>Actions</th>
           </tr>
+        </thead>
 
-        } @empty {
+        <tbody>
+          @for (employee of filteredEmployees(); track employee.id) {
+            <tr>
+              <td>{{ employee.id }}</td>
 
-          <tr>
-            <td colspan="7">No employees found.</td>
-          </tr>
+              <td>{{ employee.name }}</td>
 
-        }
+              <td>{{ employee.email }}</td>
 
-      </tbody>
+              <td>{{ employee.department }}</td>
 
-    </table>
+              <td>
+                {{ employee.salary | currency: 'INR' : 'symbol' : '1.0-0' }}
+              </td>
 
-  </div>
+              <td>
+                @if (employee.isActive) {
+                  <span class="active">Active</span>
+                } @else {
+                  <span class="inactive">Inactive</span>
+                }
+              </td>
 
+              <td>
+                <div class="actions">
+                  <a
+                    [routerLink]="['/employees/edit', employee.id]"
+                    class="edit-btn"
+                  >
+                    Edit
+                  </a>
+
+                  <button
+                    class="delete-btn"
+                    [disabled]="deleting()"
+                    (click)="deleteEmployee(employee.id)"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty">No employees found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
 </div>

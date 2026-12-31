@@ -1,1 +1,39 @@
-<p>departments works!</p>
+<h1>Departments</h1>
+
+@if (loading()) {
+  <p>Loading departments…</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+
+  <button (click)="load()">
+    Try again
+  </button>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Department</th>
+        <th>Description</th>
+        <th>Employees</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (dept of departments(); track dept.id) {
+        <tr>
+          <td>{{ dept.name }}</td>
+
+          <td>{{ dept.description ?? '—' }}</td>
+
+          <td>{{ dept._count.employees }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3">
+            No departments yet.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
